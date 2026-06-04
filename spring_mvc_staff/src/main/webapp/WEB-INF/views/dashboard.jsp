@@ -22,7 +22,7 @@
 
 		<h3>Get Staff By ID</h3>
 
-		<form action="view-staff">
+		<form action="view-staff" method="Post">
 
 			<input type="number" name="staffId" placeholder="Enter Staff ID"
 				required> <br>

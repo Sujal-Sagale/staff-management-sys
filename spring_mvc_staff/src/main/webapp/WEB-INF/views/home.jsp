@@ -5,7 +5,7 @@
 
 <title>Staff Management System</title>
 
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="/home.css">
 
 </head>
 

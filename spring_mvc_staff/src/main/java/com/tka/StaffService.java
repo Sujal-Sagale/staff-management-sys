@@ -8,60 +8,70 @@ import org.springframework.stereotype.Service;
 @Service
 public class StaffService {
 
-    @Autowired
-    StaffDao staffDao;
+	
+	@Autowired
+	StaffDao staffDao;
 
-    public boolean addStaff(Staff staff) {
+	public boolean addStaff(Staff staff) {
 
-        Staff save = staffDao.save(staff);
+		Staff save = staffDao.save(staff);
 
-        if (save != null) {
+		if (save != null) {
 
-            System.err.println("Staff added successfully.....");
+			System.err.println("Staff added successfully.....");
 
-            return true;
-        }
-        else {
+			return true;
+		}
 
-            return false;
-        }
-    }
-    
-    
-    public String checkLogin(String un, String ps) {
+		return false;
+	}
 
-        List<Staff> allStaff = staffDao.findAll();
+	public String checkLogin(String un, String ps) {
 
-        for (Staff staff : allStaff) {
+		List<Staff> allStaff = staffDao.findAll();
 
-            if (staff.getUsername().equals(un)) {
+		for (Staff staff : allStaff) {
 
-                if (staff.getPassword().equals(ps)) {
+			if (staff.getUsername().equals(un)) {
 
-                    return "SUCCESS";
-                }
-                else {
+				if (staff.getPassword().equals(ps)) {
 
-                    return "INVALID_PASSWORD";
-                }
-            }
-        }
+					return "SUCCESS";
+				} else {
 
-        return "REGISTER_FIRST";
-    }
-    
-    public Staff getStaffById(int id) {
+					return "INVALID_PASSWORD";
+				}
+			}
+		}
 
-        Staff staff = staffDao.findById(id).orElse(null);
+		return "REGISTER_FIRST";
+	}
 
-        return staff;
-    }
+	public Staff getStaffById(int id) {
 
-    public List<Staff> getAllStaff() {
+		return staffDao.findById(id).orElse(null);
+	}
 
-        List<Staff> allStaff = staffDao.findAll();
+	public List<Staff> getAllStaff() {
 
-        return allStaff;
-    }
+		return staffDao.findAll();
+	}
+
+// UPDATE STAFF
+	public boolean updateStaff(Staff staff) {
+
+		Staff save = staffDao.save(staff);
+
+		if (save != null)
+			return true;
+
+		return false;
+	}
+
+// DELETE STAFF
+public void deleteStaff(int id) {
+
+    staffDao.deleteById(id);
+}
 
 }

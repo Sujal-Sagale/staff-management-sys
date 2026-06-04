@@ -13,7 +13,8 @@
 
 <body>
 
-	<div class="staff-card">
+
+	<div class="staff-card" method="POST">
 
 		<h2>Staff Details</h2>
 
